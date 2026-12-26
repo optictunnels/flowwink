@@ -252,7 +252,7 @@ component map, ownership ruling, and the Trace/resumption build plan:
 
 `mcp-server` exposes FlowWink skills to external agents. It runs on Supabase Edge Functions, so the transport is **Streamable HTTP** (not stdio — there is no long-lived local process). This is a consequence of serverless deployment, not Deno. **Its address is the site's own `/mcp`** (`api/mcp.ts` on Vercel proxies `/mcp` and every subpath to the function, query and headers intact, streaming, 60 s window; `nginx.conf` carries the stub for Docker) — the shape every other integration uses (`mcp.stripe.com`, `mcp.linear.app/mcp`); `mcp.<domain>` is one more domain on the same project. The functions URL stays valid and is what the admin shows when the deployment does not answer on `/mcp` (`useMcpAddress` probes with a real `initialize` — `src/lib/mcp-probe.ts`, judged on the decoded body, never a header: the proxy answered plain JSON labelled gzip for a week in 2026-11 while an OPTIONS probe said fine). The Connect-agent wizard's **Test the connection** runs the same probe with the new key; the nightly MCP regression asks every site in the repo variable `MCP_PROBE_SITES` at its `/mcp` (no key — the JSON refusal is the proof).
 
-The system has 600+ skills. Exposing all of them as individual MCP tools floods a client's context. Three connection profiles control what a client sees (all via query params; default = unfiltered, kept for backward compat):
+The system has 700+ skills. Exposing all of them as individual MCP tools floods a client's context. Three connection profiles control what a client sees (all via query params; default = unfiltered, kept for backward compat):
 
 - `?groups=crm,commerce` — specialist: only that category's tools (~8). See `_shared/mcp/groups.ts` and `/rest/groups`.
 - `?mode=dispatch` — generalist operator: a **3-tool surface** — `search_skills({query, groups?})` ranks skills by intent (each entry carries `has_instructions`), `read_skill({name})` loads a skill's full instructions/playbook before running it (the same lazy tier FlowPilot has via its built-in `skill_read`), `execute_skill({name, arguments})` runs one. Broad reach, ~3 schemas in context.
@@ -260,7 +260,7 @@ The system has 600+ skills. Exposing all of them as individual MCP tools floods 
 
 **Skill relevance is a platform primitive, not a FlowPilot-internal one.** The component is the **Skill Relevance Engine** (`scoreSkillsByIntent` / `loadRecentUsageCounts` in `_shared/skills/intent-scorer.ts`). Name it for what it does (ranks skills by intent), NOT for a transport — it is neither "MCP" nor "FlowPilot" specific. It has **two consumers**:
 
-1. **FlowPilot** (`reason.ts`) — internal, every ReAct turn: narrows 600+ skills → ~25 relevant ones. No MCP involved here; this is a direct in-process call over the DB-loaded skill set. The scorer receives `config.scoringIntent` (e.g. active objectives) concatenated with the last user message — so autonomous loops surface objective-relevant skills, not just meta-tools.
+1. **FlowPilot** (`reason.ts`) — internal, every ReAct turn: narrows 700+ skills → ~25 relevant ones. No MCP involved here; this is a direct in-process call over the DB-loaded skill set. The scorer receives `config.scoringIntent` (e.g. active objectives) concatenated with the last user message — so autonomous loops surface objective-relevant skills, not just meta-tools.
 2. **The outward MCP gateway** (`search_skills` in `?mode=dispatch`) — external operators, the same ranking exposed as a tool.
 
 It lives in `_shared/skills/` (NOT under `pilot/`) precisely because the gateway must work for external agents even when the FlowPilot module is disabled. When promoting capability-discovery logic, keep it here. FlowPilot's actual intelligence (soul, objectives, ReAct decisions) stays in FlowPilot; only the "which skill is relevant" lookup is shared. Avoid naming it "Router"/"Selector" — selection is by scoring on metadata, not hardcoded dispatch (Law 1).
@@ -890,6 +890,13 @@ beside its payload, so an operator branches instead of guessing:
   `{{line.<key>}}` and `{{service.details}}`, a required empty one as `[Label]`
   (which holds the send); the service born from the line starts with them
   (trigger `service_takes_its_line_facts`).
+  On a DRAFT they change with `set_contract_line_facts(contract, {"<line>": {key:
+  value}})` (2026-12-26; read `contract_order_facts`): the agreement's text and
+  its documents are written again from the template text as it stood at the
+  draft (`contract_template_versions`), on the draft's day — and only a text
+  that is exactly what the old facts render to; one a person edited is
+  `left_as_written`. A sent agreement never changes: the service takes its
+  details with `set_service_delivery_facts`.
 - **The customer hears about their case (2026-11-18).** A support case told
   its customer nothing: no receipt, and a staff reply was "in the portal",
   where a customer entered by hand has no account. Two automations run

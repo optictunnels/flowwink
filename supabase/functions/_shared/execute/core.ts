@@ -2274,7 +2274,7 @@ async function executeModuleAction(
           try {
             // Loaded on demand: imagescript fetches its zlib wasm from deno.land
             // when the module is evaluated. A static import made EVERY cold start
-            // of agent-execute — all 600+ skills — wait on that fetch, and a
+            // of agent-execute — all 700+ skills — wait on that fetch, and a
             // deno.land outage (or a proxy that rejects it) failed them all.
             const { decode: decodeImage, Image: ScriptImage } = await import('https://deno.land/x/imagescript@1.3.0/mod.ts');
             const decoded = await decodeImage(bytes);
@@ -16590,7 +16590,7 @@ async function executeDbAction(
             ...(factLines.length > 0 ? {
               order_facts: factLines,
               ...(factLines.some((l) => (l.missing ?? []).length > 0) ? {
-                order_facts_hint: 'A line\'s product has fields known at the order that are still empty (missing). Ask the person; never guess one. Next time pass them on the deal line (facts: {key: value}) or on create (line_facts: {"<line number>": {key: value}}); they are printed in the text and the service starts with them.',
+                order_facts_hint: 'A line\'s product has fields known at the order that are still empty (missing). Ask the person; never guess one. Set them on this draft with set_contract_line_facts (the text is written again with them). Next time pass them on the deal line (facts: {key: value}) or on create (line_facts: {"<line number>": {key: value}}); they are printed in the text and the service starts with them.',
               } : {}),
             } : {}),
           };
