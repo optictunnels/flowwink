@@ -3,8 +3,8 @@
   "schema_version": 1,
   "layers": {
     "schema": {
-      "migration_head": "20261225120000",
-      "migrations_count": 847,
+      "migration_head": "20261226100000",
+      "migrations_count": 848,
       "migrations": [
         {
           "version": "00000000000000",
@@ -3393,19 +3393,23 @@
         {
           "version": "20261225120000",
           "name": "ordern-bar-leveransuppgifterna"
+        },
+        {
+          "version": "20261226100000",
+          "name": "uppgifter-pa-ett-utkast"
         }
       ]
     },
     "skills": {
-      "seed_hash": "sha256:86f66838393ba9c930be93fbdc620604b215e3dee419765125769d49568383e2",
-      "skill_count": 698,
+      "seed_hash": "sha256:33677f2a9e6346dfcfeada02a8cc2b62bd87930756db8e9ee15a696f8bd99e8b",
+      "skill_count": 700,
       "module_count": 69
     },
     "edge_functions": {
       "count": 76,
-      "shared_hash": "sha256:8ce7a79c0e2d195b730512742f190ab31702949f5544685ead968dd00de6decc",
+      "shared_hash": "sha256:6008c4ecbd79f3b691786b5b53cf7e24791420f0adad4ccfc881f4b001426d32",
       "functions": {
-        "agent-execute": "sha256:52e10ef7b3cf4360c58ccb9a76769d9683d88b8a956b49dfbb5c393551f955f0",
+        "agent-execute": "sha256:114b01d24ec31f929508d5e9d07131395cf45c4758a0291d4be6c9ace2a8d4b1",
         "agent-operate": "sha256:4320e02dd3e6a0a1706b42dc1905b631c61e6a4cbe3556c701f474c278c89e1a",
         "ai-task": "sha256:ce3aacdef625bba758f4323da3e49104a1b94a3d3d77d800e89dacd0b803d65e",
         "automation-dispatcher": "sha256:d905660cd907c6f1ef5c7cac0a97ed44a4e4187ef4d5179089fa2714b2751443",
@@ -3437,7 +3441,7 @@
         "event-dispatcher": "sha256:76c874f968faf15771dad8a67b1f49fb1e45f21c2fcf3c38f3d57f70853d2a2f",
         "extract-pdf-text": "sha256:fb2e1a10f79fb0b150cd547a08fc3b1e11b79c09771f2d13d748c08b4e93f34c",
         "federation-invite-peer": "sha256:475817522c4d1b7a2faed2a0a4fbe03ac5f340479eb246febe0456f3d0596b21",
-        "flowpilot-heartbeat": "sha256:731078df0d6b46d9e93a338e1491fd03ecd44877fc892a16c018fb830a879c17",
+        "flowpilot-heartbeat": "sha256:e63614eb3471d8b388e1ac2ad707e0189b55259ddb39c2cd777fb9d6e8f36e0e",
         "flowpilot-lifecycle": "sha256:dfaa3e933957a65712d535071db0a4a7389de20418fb725a186039a462b22ee8",
         "gatewayapi-ingest": "sha256:d6f74c384f0baac936737762d330c470636502afcc9af418b1c43db26134e4fe",
         "generate-invoice-pdf": "sha256:18de7ef64ad4d70e18182fb7bbc413cc8b25caaefba821e71e7b926fe5fd3007",
@@ -3449,7 +3453,7 @@
         "invite-employee": "sha256:231bbdf7367f710fb487d25101c2ca726a0563e319ca48ec221bed27098146b9",
         "knowledge-indexer": "sha256:b0d49eb3a14cb922d12800e22cae7fed06cc878b65a43b9b9aa6ada446f2b301",
         "llms-txt": "sha256:0a8a132d383590b810617ff9cdcd4893980208233d0c26b65d6c17a80af4f452",
-        "mcp-server": "sha256:f743de810d4050191a498343a0614f68ea54bd24b511f4ef00de88ec399a556d",
+        "mcp-server": "sha256:77aa2bea2a5501e217dc33a8e80e985f6b983126a1455470e5c510b218920cec",
         "media-optimize": "sha256:a619d2188c120f31f67f708ca8e84cc3b45f7f9c2d652a297ee6ad45164eb0b9",
         "migrate-page": "sha256:207e7ebc86270867bd58d8e566886310459a630285fddd5b09aeb24b08fe340c",
         "newsletter": "sha256:7babd212e8c35fcc18be44cce2ab1b51324a9b9cea7027891d98ab1e42475103",
@@ -3460,7 +3464,7 @@
         "quote-pay": "sha256:eac676922cee4e9ebe19650afd1ec708a48c2b3efd8d56d0f77654d21a272c00",
         "quote-sign": "sha256:8646df6ba02722c2601b161416fe242d0c37423993ffd8446473b3f84d6e2234",
         "run-autonomy-tests": "sha256:53426062cbb9c3c6963f6c807c77176ca89f56aea35b7bfab3e84e4dff087cd2",
-        "run-platform-tests": "sha256:dfd28a7326eec6733365da22dab85b9e5955d24cc2c25bbfe47215f7def34125",
+        "run-platform-tests": "sha256:3c851e7ffcc036fdad9d6e0790adb8859ce0ec5b10108d42447c42b5696f2b40",
         "score-visitor-intent": "sha256:738f28de67a80a134e6f6c9402ecbe6bf544614e2be2a9302d0ba9825c139c89",
         "send-webhook": "sha256:74cc6afea0a1395dd562aaa2667c9daf9ed8c7dabf8768c59f88836cf89b44bc",
         "setup-database": "sha256:8073c508db4d8dcb71fa9949b06a50068125c4a3e86d6d5c33334840bf4f91da",
